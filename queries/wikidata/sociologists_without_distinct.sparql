@@ -1,0 +1,12 @@
+SELECT ?person ?personLabel ?birthDate ?birthPlace ?birthPlaceLabel
+WHERE {
+    ?person wdt:P106 wd:Q2306091 .
+
+    OPTIONAL { ?person wdt:P569 ?birthDate . }
+    OPTIONAL { ?person wdt:P19 ?birthPlace . }
+
+    SERVICE wikibase:label {
+        bd:serviceParam wikibase:language "fr,en".
+    }
+}
+LIMIT 500

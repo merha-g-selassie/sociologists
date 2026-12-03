@@ -1,0 +1,23 @@
+SELECT 
+    ?person 
+    ?personLabel 
+    ?birthDate 
+    ?birthPlace 
+    ?birthPlaceLabel
+WHERE {
+    {
+        SELECT DISTINCT ?person
+        WHERE {
+            ?person wdt:P106 wd:Q2306091 .
+        }
+        ORDER BY ?person
+        LIMIT 500
+    }
+
+    OPTIONAL { ?person wdt:P569 ?birthDate . }
+    OPTIONAL { ?person wdt:P19 ?birthPlace . }
+
+    SERVICE wikibase:label {
+        bd:serviceParam wikibase:language "fr,en".
+    }
+}
