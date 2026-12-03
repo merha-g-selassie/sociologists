@@ -47,10 +47,10 @@ sociologue (`Q2306091`).
 
 ### Prochaines étapes
 
-- [ ] Mise en place du triplestore
-- [ ] Récupérer les données RDF depuis Wikidata et DBpedia si besoin.
-- [ ] Importer et organiser les données dans un triplestore.
-- [ ] Préparer l'environnement Python/Jupyter.
+- [x] Mise en place du triplestore
+- [x] Récupérer les données RDF depuis Wikidata et DBpedia si besoin.
+- [x] Importer et organiser les données dans un triplestore.
+- [x] Préparer l'environnement Python/Jupyter.
 - [ ] Réaliser les distributions temporelles et spatiales.
 - [ ] Expérimenter les analyses bivariées.
 - [ ] Explorer l'analyse de réseau et le clustering.
