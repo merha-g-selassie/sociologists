@@ -2,7 +2,9 @@
 import json
 from pathlib import Path
 from time import sleep
+from urllib.request import Request, urlopen
 
+from .db_connection import get_endpoint
 from .wikidata import fetch_sociologists, fetch_sociologists_rdf
 
 
@@ -112,3 +114,28 @@ def save_sociologists_rdf_batches(
         fetched = True
 
         print(f"Saved: {file_path.name}")
+
+
+def import_rdf(file_path: str | Path) -> None:
+    path = Path(file_path)
+
+    request = Request(
+        url=f"{get_endpoint().rstrip('/')}/statements",
+        data=path.read_bytes(),
+        headers={'Content-Type': 'text/turtle'},
+        method='POST'
+    )
+
+    with urlopen(request, timeout=120) as response:
+        print(f'Import status: {response.status}')
+
+
+def import_rdf_directory(directory: str | Path) -> None:
+    files = sorted(Path(directory).glob('*.ttl'))
+
+    if not files:
+        raise FileNotFoundError("No Turtle files found")
+
+    for file in files:
+        print(f'Importing: {file.name}')
+        import_rdf(file)
