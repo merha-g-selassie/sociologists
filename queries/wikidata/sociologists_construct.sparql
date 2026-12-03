@@ -1,0 +1,26 @@
+CONSTRUCT {
+    ?person wdt:P106 wd:Q2306091 .
+    ?person wdt:P569 ?birthDate .
+    ?person wdt:P19 ?birthPlace .
+
+    ?person rdfs:label ?personLabel .
+    ?birthPlace rdfs:label ?birthPlaceLabel .
+}
+WHERE {
+    {
+        SELECT DISTINCT ?person
+        WHERE {
+            ?person wdt:P106 wd:Q2306091 .
+        }
+        ORDER BY ?person
+        LIMIT __LIMIT__
+        OFFSET __OFFSET__
+    }
+
+    OPTIONAL { ?person wdt:P569 ?birthDate . }
+    OPTIONAL { ?person wdt:P19 ?birthPlace . }
+
+    SERVICE wikibase:label {
+        bd:serviceParam wikibase:language "fr,en".
+    }
+}
