@@ -65,7 +65,7 @@ sociologue (`Q2306091`).
 - https://matgui.matdata.eu/
 - https://lod4hss.org/guides/more-about-fair
 - https://elites-suisses.lod4hss.org/
-- https://yasgui.matdata.eu/
+- https://matgui.matdata.eu/
 - https://github.com/Sciences-historiques-numeriques/astronomers/blob/main/documentation/wikidata/Wikidata-exploration.md
 - https://historian.digital/courses/lod-and-data-analysis/
 - https://historian.digital/tutorials/RDF_SPARQL/introduction-semantic-web-lod.html
