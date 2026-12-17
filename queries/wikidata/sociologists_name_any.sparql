@@ -1,0 +1,6 @@
+SELECT ?person (SAMPLE(?label) AS ?name)
+WHERE {
+  ?person wdt:P106 wd:Q2306091 .
+  ?person rdfs:label ?label .
+}
+GROUP BY ?person

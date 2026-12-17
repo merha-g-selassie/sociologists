@@ -1,0 +1,12 @@
+SELECT ?person (SAMPLE(?n) AS ?name)
+WHERE {
+  ?person wdt:P106 wd:Q2306091 .
+
+  OPTIONAL { ?person rdfs:label ?fr .  FILTER(LANG(?fr) = "fr") }
+  OPTIONAL { ?person rdfs:label ?en .  FILTER(LANG(?en) = "en") }
+  OPTIONAL { ?person rdfs:label ?mul . FILTER(LANG(?mul) = "mul") }
+  OPTIONAL { ?person rdfs:label ?other . }
+
+  BIND(COALESCE(?fr, ?en, ?mul, ?other) AS ?n)
+}
+GROUP BY ?person

@@ -1,0 +1,8 @@
+#prefix needed here. local graphdb doesn't know the prefixes
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+SELECT (COUNT(?person) as ?count)
+WHERE {
+  ?person wdt:P106 wd:Q2306091 .
+}
