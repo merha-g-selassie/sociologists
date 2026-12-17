@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 from .sparql import execute_query
@@ -13,12 +14,14 @@ def check_connection() -> bool:
     
     return results['boolean']
 
-def import_rdf(file_path: str | Path) -> None:
+def import_rdf(file_path: str | Path, graph: str) -> None:
+    context = quote(f"<{graph}>")
+
     request = Request(
-        url=f"{get_endpoint()}/statements",
+        url=f"{get_endpoint()}/statements?context={context}",
         data=Path(file_path).read_bytes(),
         headers={"Content-Type": "text/turtle"},
-        method="POST",
+        method="PUT",
     )
 
     with urlopen(request) as response:
