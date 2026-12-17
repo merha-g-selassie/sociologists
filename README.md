@@ -1,84 +1,104 @@
 # Sociologists
 
-### Projet
+Projet exploratoire d'humanités numériques : étudier une population de sociologues à partir des Linked Open Data, pour apprendre les technologies du web sémantique (RDF, SPARQL, triplestore) et des méthodes d'analyse de données avec Python.
 
-Le but est d'apprendre et expérimenter les technologies du web sémantique et différentes méthodes d'analyse de données.
+Ce projet sert d'apprentissage, pas de recherche exhaustive. Les analyses doivent répondre en partie à la question posée et documenter la démarche, avec ses limites.
 
-- [x] Principes du web sémantique, LOD, RDF
-- [x] SPARQL, Wikidata, DBPedia
-- [x] Fonctionnement des triplestore
-- [x] Installation de GraphDB en local pour tester l'extraction, l'importation et la visualitation de données RDF
+## Question de recherche
 
-### Question de recherche
+**Comment la population des sociologues a-t-elle évolué dans le temps, dans l'espace et dans les institutions ?**
 
-Comment la population de sociologue a-t-elle évolué dans le temps, l'espce et les institutions ?
+## Population
 
-### Analyses envisagées
+La population étudiée est celle des **sociologues recensés dans Wikidata**, pas l'ensemble des sociologues ayant existé. Elle est définie par la profession (`P106`) « sociologue » (`Q2306091`) :
 
-- Distribution des sociologues par décennie de naissance (P569)
-- Répartition géographique des sociologues, évent. par génération (P19)
-- Relation entre génération et pays de naissance
-- Réseau sociologues et institutions (évent. date début/fin d'empmloi P580, P582) (P108)
-- Clustering..
+```sparql
+?person wdt:P106 wd:Q2306091 .
+```
 
-### Résultats des requêtes Wikidata
+`P106` sert uniquement à délimiter la population : les autres professions de ces personnes ne sont pas récupérées.
 
-profession (`P106`)
-sociologue (`Q2306091`).
+La population est extraite une seule fois, puis sert de référence à toutes les étapes. Wikidata évolue en continu : les effectifs dépendent de la date d'extraction, indiquée avec chaque résultat.
 
-| Population | Effectif |
-|---|---:|
-| Total des sociologues | 34'398 |
-| Avec date de naissance (`P569`) | 27'716 |
-| Avec lieu de naissance (`P19`) | 13'880 |
-| Avec au moins un employeur (`P108`) | 11'723 |
-| Avec les trois propriétés (`P569`, `P19`, `P108`) | 6'188 |
+## Sources
 
-[Lien vers les requêtes](documentation/queries/wikidata-queries.md)
+| Source | Rôle |
+|---|---|
+| [Wikidata](https://query.wikidata.org/) | Source principale |
+| [DBpedia](https://dbpedia.org/sparql) | Complément éventuel, dont l'apport est mesuré à chaque étape |
 
-### Technologies
+Les données de chaque source sont importées dans des graphes nommés distincts, pour savoir d'où vient chaque information.
 
-- SPARQL, WIKIDATA, RDF
-- Triplestore
-- Python
-- Jupyter Notebook
-- Pandas
-- etc.
+## Démarche
 
-### Prochaines étapes
+Chaque étape suit le même cycle : une question, puis les données nécessaires pour y répondre.
 
-- [x] Mise en place du triplestore
-- [x] Récupérer les données RDF depuis Wikidata et DBpedia si besoin.
-- [x] Importer et organiser les données dans un triplestore.
-- [x] Préparer l'environnement Python/Jupyter.
-- [ ] Réaliser les distributions temporelles et spatiales.
-- [ ] Expérimenter les analyses bivariées.
-- [ ] Explorer l'analyse de réseau et le clustering.
+**requête → extraction → import → vérification → correction → analyse**
 
-**Livrable final** : un dépôt GitHub documentant la démarche, les technologies utilisées et les analyses exploratoires réalisées.
+On ne récupère une information qu'au moment où une analyse en a besoin, et les problèmes de qualité découverts en chemin sont documentés dans le notebook de l'étape.
 
-### Liens utiles
+| # | Étape | Données | Analyses |
+|---|---|---|---|
+| 1 | Population | Sociologues et leurs noms | Effectif de référence, couverture des noms |
+| 2 | Temps | Dates de naissance et leur précision | Distribution par année et par décennie |
+| 3 | Générations | — | Découpage en générations sociologiquement pertinent |
+| 4 | Espace | Lieux de naissance, pays, coordonnées | Répartition géographique, par génération |
+| 5 | Bivariées | Genre, éventuellement nationalité | Croisements de variables qualitatives |
+| 6 | Institutions | Employeurs (avec dates), formations | Réseau sociologues–institutions |
+| 7 | Clustering | — | Groupes sur variables qualitatives |
 
-- https://allegrograph.cloud/signin
-- https://yasgui.matdata.eu/
-- https://query.wikidata.org/
-- https://matgui.matdata.eu/
-- https://lod4hss.org/guides/more-about-fair
-- https://elites-suisses.lod4hss.org/
-- https://matgui.matdata.eu/
-- https://github.com/Sciences-historiques-numeriques/astronomers/blob/main/documentation/wikidata/Wikidata-exploration.md
-- https://historian.digital/courses/lod-and-data-analysis/
-- https://historian.digital/tutorials/RDF_SPARQL/introduction-semantic-web-lod.html
+Les étapes 6 et 7 sont facultatives selon l'avancement.
 
+## Limites connues
 
-### Environnement
+- **Couverture inégale** : Wikidata reflète ce que ses contributeurs ont saisi. Les sociologues les plus connus, occidentaux et masculins y sont probablement surreprésentés, et beaucoup de fiches sont incomplètes.
+- **Données évolutives** : deux extractions à des dates différentes ne donnent pas exactement le même résultat.
+- **Précision variable** : une date ou un lieu peut être connu à des niveaux de précision très différents (jour, année, siècle ; ville, pays).
 
-Python : 3.14.4
+## Structure du dépôt
 
-`conda create -n sociologists -c conda-forge python=3.14`
-`conda activate sociologists`
-`conda env update -f environment.yml`
+```text
+docker/              configuration de GraphDB
+src/sociologists/    fonctions Python réutilisées par les notebooks
+documentation/       notes et documentation
+```
 
-### Local development
-Docker
-GraphDB
+Les dossiers `notebook/`, `queries/` et `data/` sont créés au fil des étapes. `data/` n'est pas versionné.
+
+## Installation
+
+### Environnement Python
+
+Python 3.14 (conda-forge).
+
+```bash
+conda create -n sociologists -c conda-forge python=3.14
+conda activate sociologists
+conda env update -f environment.yml
+python -m pip install -e .
+```
+
+La dernière commande installe le package `sociologists` en mode développement, pour pouvoir l'importer depuis les notebooks.
+
+### Triplestore
+
+```bash
+docker compose up -d
+```
+
+Lance GraphDB sur [http://localhost:7200](http://localhost:7200) et crée le repository `sociologists`. Le conteneur `graphdb-init` s'arrête une fois le repository créé : c'est normal.
+
+L'endpoint utilisé par Python se configure avec la variable d'environnement `GRAPHDB_ENDPOINT` (par défaut `http://localhost:7200/repositories/sociologists`).
+
+## Technologies
+
+RDF, SPARQL, Wikidata, DBpedia, GraphDB, Docker, Python, Jupyter, SPARQLWrapper, Pandas.
+
+## Ressources
+
+- [Cours LOD and data analysis](https://historian.digital/courses/lod-and-data-analysis/)
+- [Introduction au web sémantique et aux LOD](https://historian.digital/tutorials/RDF_SPARQL/introduction-semantic-web-lod.html)
+- [Projet astronomers](https://github.com/Sciences-historiques-numeriques/astronomers/blob/main/documentation/wikidata/Wikidata-exploration.md), modèle de démarche
+- [YASGUI](https://yasgui.matdata.eu/), éditeur SPARQL
+- [LOD4HSS](https://lod4hss.org/) et [principes FAIR](https://lod4hss.org/guides/more-about-fair)
+- [Élites suisses](https://elites-suisses.lod4hss.org/), exemple de projet

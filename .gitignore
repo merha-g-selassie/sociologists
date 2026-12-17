@@ -6,3 +6,4 @@ docker/graphdb/graphdb.license
 src/sociologists/__pycache__
 src/sociologists.egg-info/
 /data
+*.local.md
