@@ -1,0 +1,8 @@
+SELECT ?person ?personLabel
+WHERE {
+  ?person wdt:P106 wd:Q2306091 .
+
+  SERVICE wikibase:label {
+    bd:serviceParam wikibase:language "fr,en,mul".
+  }
+}
