@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from SPARQLWrapper import JSON, SPARQLWrapper
+from SPARQLWrapper import JSON, POST, SPARQLWrapper
 
 
 def load_query(file_path: str | Path) -> str:
@@ -17,5 +17,7 @@ def execute_query(
 
     client.setQuery(query)
     client.setReturnFormat(response_format)
+    # POST : la requête part dans le corps de la demande, pas dans l'URL (pas de limite de longueur)
+    client.setMethod(POST)
 
     return client.query().convert()

@@ -2,15 +2,13 @@
 
 Projet exploratoire d'humanités numériques : étudier une population de sociologues à partir des Linked Open Data, pour apprendre les technologies du web sémantique (RDF, SPARQL, triplestore) et des méthodes d'analyse de données avec Python.
 
-Ce projet sert d'apprentissage, pas de recherche exhaustive. Les analyses doivent répondre en partie à la question posée et documenter la démarche, avec ses limites.
-
 ## Question de recherche
 
 **Comment la population des sociologues a-t-elle évolué dans le temps, dans l'espace et dans les institutions ?**
 
 ## Population
 
-La population étudiée est celle des **sociologues recensés dans Wikidata**, pas l'ensemble des sociologues ayant existé. Elle est définie par la profession (`P106`) « sociologue » (`Q2306091`) :
+La population étudiée est celle des **sociologues recensés dans Wikidata**. Elle est définie par la profession (`P106`) « sociologue » (`Q2306091`) :
 
 ```sparql
 ?person wdt:P106 wd:Q2306091 .
@@ -18,24 +16,15 @@ La population étudiée est celle des **sociologues recensés dans Wikidata**, p
 
 `P106` sert uniquement à délimiter la population : les autres professions de ces personnes ne sont pas récupérées.
 
-La population est extraite une seule fois, puis sert de référence à toutes les étapes. Wikidata évolue en continu : les effectifs dépendent de la date d'extraction, indiquée avec chaque résultat.
-
 ## Sources
 
 | Source | Rôle |
 |---|---|
 | [Wikidata](https://query.wikidata.org/) | Source principale |
-| [DBpedia](https://dbpedia.org/sparql) | Complément éventuel, dont l'apport est mesuré à chaque étape |
+| [DBpedia](https://dbpedia.org/sparql) | Complément éventuel |
 
-Les données de chaque source sont importées dans des graphes nommés distincts, pour savoir d'où vient chaque information.
 
 ## Démarche
-
-Chaque étape suit le même cycle : une question, puis les données nécessaires pour y répondre.
-
-**requête → extraction → import → vérification → correction → analyse**
-
-On ne récupère une information qu'au moment où une analyse en a besoin, et les problèmes de qualité découverts en chemin sont documentés dans le notebook de l'étape.
 
 | # | Étape | Données | Analyses |
 |---|---|---|---|
@@ -47,23 +36,6 @@ On ne récupère une information qu'au moment où une analyse en a besoin, et le
 | 6 | Institutions | Employeurs (avec dates), formations | Réseau sociologues–institutions |
 | 7 | Clustering | — | Groupes sur variables qualitatives |
 
-Les étapes 6 et 7 sont facultatives selon l'avancement.
-
-## Limites connues
-
-- **Couverture inégale** : Wikidata reflète ce que ses contributeurs ont saisi. Les sociologues les plus connus, occidentaux et masculins y sont probablement surreprésentés, et beaucoup de fiches sont incomplètes.
-- **Données évolutives** : deux extractions à des dates différentes ne donnent pas exactement le même résultat.
-- **Précision variable** : une date ou un lieu peut être connu à des niveaux de précision très différents (jour, année, siècle ; ville, pays).
-
-## Structure du dépôt
-
-```text
-docker/              configuration de GraphDB
-src/sociologists/    fonctions Python réutilisées par les notebooks
-documentation/       notes et documentation
-```
-
-Les dossiers `notebook/`, `queries/` et `data/` sont créés au fil des étapes. `data/` n'est pas versionné.
 
 ## Installation
 

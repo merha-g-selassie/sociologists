@@ -1,0 +1,9 @@
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX dbo: <http://dbpedia.org/ontology/>
+
+SELECT ?wd ?dbp ?birthDate
+WHERE {
+  VALUES ?wd { __VALUES__ }
+  ?dbp owl:sameAs ?wd .
+  OPTIONAL { ?dbp dbo:birthDate ?birthDate }
+}
