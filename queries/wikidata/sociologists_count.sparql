@@ -1,0 +1,4 @@
+SELECT (COUNT(?person) as ?count)
+WHERE {
+  ?person wdt:P106 wd:Q2306091 .
+}
