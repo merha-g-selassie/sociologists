@@ -20,7 +20,7 @@
             graphdb:encrypt-storage "false" ;
 
             # Inference and Validation
-            graphdb:ruleset "rdfsplus-optimized" ;
+            graphdb:ruleset "empty" ;
             graphdb:disable-sameAs "true" ;
             graphdb:check-for-inconsistencies "false" ;
 
