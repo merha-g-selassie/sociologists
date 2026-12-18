@@ -1,0 +1,10 @@
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+SELECT ?person (COUNT(DISTINCT ?birthdate) AS ?nbDates)
+WHERE {
+  ?person wdt:P106 wd:Q2306091 .
+  ?person wdt:P569 ?birthdate .
+}
+GROUP BY ?person
+HAVING (COUNT(DISTINCT ?birthdate) > 1)

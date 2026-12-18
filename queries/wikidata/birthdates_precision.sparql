@@ -1,0 +1,16 @@
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX p: <http://www.wikidata.org/prop/>
+PREFIX psv: <http://www.wikidata.org/prop/statement/value/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+
+SELECT ?precision (COUNT(*) AS ?count)
+WHERE {
+  ?person wdt:P106 wd:Q2306091 .
+  ?person p:P569 ?statement .
+  ?statement a wikibase:BestRank .
+  ?statement psv:P569 ?value .
+  ?value wikibase:timePrecision ?precision .
+}
+GROUP BY ?precision
+ORDER BY DESC(?precision)

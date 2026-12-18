@@ -1,0 +1,14 @@
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX p: <http://www.wikidata.org/prop/>
+PREFIX psv: <http://www.wikidata.org/prop/statement/value/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+
+SELECT ?person ?date ?precision
+WHERE {
+  ?person wdt:P106 wd:Q2306091 .
+  ?person p:P569 ?statement .
+  ?statement psv:P569 ?value .
+  ?value wikibase:timeValue ?date ;
+         wikibase:timePrecision ?precision .
+}

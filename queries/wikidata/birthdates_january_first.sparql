@@ -1,0 +1,9 @@
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+
+SELECT (COUNT(?birthdate) AS ?total)
+       (SUM(IF(CONTAINS(STR(?birthdate), "-01-01T"), 1, 0)) AS ?januaryFirst)
+WHERE {
+  ?person wdt:P106 wd:Q2306091 .
+  ?person wdt:P569 ?birthdate .
+}

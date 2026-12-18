@@ -8,5 +8,6 @@ dependencies:
   - python=3.14
   - jupyterlab
   - ipykernel
+  - matplotlib
   - pandas
   - sparqlwrapper
