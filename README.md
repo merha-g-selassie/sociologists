@@ -58,13 +58,13 @@ La dernière commande installe le package `sociologists` en mode développement,
 docker compose up -d
 ```
 
-Lance GraphDB sur [http://localhost:7200](http://localhost:7200) et crée le repository `sociologists`. Le conteneur `graphdb-init` s'arrête une fois le repository créé : c'est normal.
+Lance GraphDB sur [http://localhost:7200](http://localhost:7200) et crée le repository `sociologists`.
 
 L'endpoint utilisé par Python se configure avec la variable d'environnement `GRAPHDB_ENDPOINT` (par défaut `http://localhost:7200/repositories/sociologists`).
 
 ## Technologies
 
-RDF, SPARQL, Wikidata, DBpedia, GraphDB, Docker, Python, Jupyter, SPARQLWrapper, Pandas.
+RDF, SPARQL, Wikidata, DBpedia, GraphDB, Docker, Python, Jupyter, SPARQLWrapper, Pandas, Matplotlib.
 
 ## Ressources
 
